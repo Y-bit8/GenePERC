@@ -1,0 +1,16 @@
+{
+  "sequence_length": 196608,
+  "pretrained_model": "EleutherAI/enformer-official-rough",
+  "learning_rate": 0.000005,
+  "weight_decay": 0.01,
+  "alpha": 0.5,
+  "micro_batch_size": 4,
+  "people_per_gene_per_epoch": 256,
+  "effective_global_batch_size": 64,
+  "maximum_epochs": 20,
+  "early_stopping_patience": 5,
+  "validation_inference_chunk": 4,
+  "gradient_clip_val": 0.05,
+  "precision": "bf16-mixed",
+  "workers_per_device": 2
+}

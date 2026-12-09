@@ -1,0 +1,5 @@
+# Core versions used for the V0 verification; install a suitable PyTorch build.
+numpy==1.26.4
+torch==2.0.1
+scipy==1.15.2
+pandas==2.3.3

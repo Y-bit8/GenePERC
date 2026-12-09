@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "software_license_spdx": "MIT",
+  "reproduction_entrypoint": "scripts/plot_results.py",
+  "figure_formats": [
+    "pdf"
+  ],
+  "prediction_resources": [
+    "results/predictions/geuvadis_test.npz",
+    "results/predictions/geuvadis_regulatory_correction.npz",
+    "results/predictions/mage_regulatory_correction.npz",
+    "results/predictions/mage_znf266_case.npz",
+    "results/predictions/metadata.json"
+  ],
+  "comparison_scope": "GEUVADIS seven-model comparison in Figure 2; MAGE regulatory correction-gain consistency in Figure 4 A-C and the ZNF266 case in Figure 5.",
+  "MAGE_scope": {
+    "correction_models": [
+      "GenePERC-base",
+      "GenePERC"
+    ],
+    "correction_genes": 116,
+    "independent_donors": 638,
+    "case_gene": "ZNF266",
+    "case_models": [
+      "Enformer-FT",
+      "GenePERC-base",
+      "GenePERC"
+    ]
+  },
+  "reproduction_mode": "Render manuscript figures as PDFs; recompute Figure 3F matched-permutation controls and Figure 4 correction-gain statistics; train and evaluate Figure 2 baselines from indexed hg19 FASTA and GEUVADIS VCFs.",
+  "figures": [
+    {
+      "figure": 1,
+      "pdf": "paper/figures/fig1_geneperc_framework.pdf",
+      "source_data": null,
+      "plotting_entrypoint": null,
+      "displayed_panels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "format": "pdf",
+      "manuscript_reference_pdf_sha256": "f65c9c7238c54729a4a4a6da34def8c86b867ed72d308fbfd579aa6c600d987f"
+    },
+    {
+      "figure": 2,
+      "pdf": "paper/figures/fig2_prediction_generalization.pdf",
+      "source_data": "paper/source_data/fig2",
+      "plotting_entrypoint": "paper/plotting/plot_fig2.py",
+      "displayed_panels": [
+        "overview"
+      ],
+      "compared_models": [
+        "P-SAGE",
+        "R-SAGE",
+        "Enformer-FT",
+        "Enformer",
+        "Variformer",
+        "xDecoder",
+        "GenePERC"
+      ],
+      "format": "pdf",
+      "manuscript_reference_pdf_sha256": "e432ecbff14f52b62fcb424bf20ed3c38da64526de30692480625617280cbd3f"
+    },
+    {
+      "figure": 3,
+      "pdf": "paper/figures/fig3_model_and_regulatory_ablations.pdf",
+      "source_data": "paper/source_data/fig3",
+      "plotting_entrypoint": "paper/plotting/plot_fig3.py",
+      "format": "pdf",
+      "manuscript_reference_pdf_sha256": "244f0bec013f6cbc5a1014787cf8624fec16896bda39b20d865f7339d4a74e49",
+      "analysis_entrypoint": "scripts/run_matched_permutations.py"
+    },
+    {
+      "figure": 4,
+      "pdf": "paper/figures/fig4_cross_cohort_combined.pdf",
+      "source_data": "paper/source_data/fig4",
+      "plotting_entrypoint": "paper/plotting/plot_fig4.py",
+      "displayed_panels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "format": "pdf",
+      "manuscript_reference_pdf_sha256": "cf45ab39ea20547a2a68cb241bb3fcbec0142e7f35b159cab6ab3df87b71bb73",
+      "analysis_entrypoint": "scripts/analyze_cross_cohort.py"
+    },
+    {
+      "figure": 5,
+      "pdf": "paper/figures/fig5_representative_gene_correction.pdf",
+      "source_data": "paper/source_data/fig5",
+      "plotting_entrypoint": "paper/plotting/plot_fig5.py",
+      "displayed_panels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "format": "pdf",
+      "manuscript_reference_pdf_sha256": "3ffe2716533fdf832a181c9c249101671c355f6fb17c32c0ef0490b98bbc18e4"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 174,
+      "sha256": "67e299125a04a4456af03dda8cba4acceb76e8ba87a2b8f46c0373bcb9c2a03a"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 685,
+      "sha256": "2efc6b60ad9e3745de716e6dc9f54f6391f32053a12aaff34ef1b83f0019dbaf"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "20e0975c0bc7262cbd2aceb32c5a92d1270343b04f46eea00b5c075237af1d88"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6605,
+      "sha256": "366898fcb1703c70b16ce2f90a4055d3e79aba7c5402fa35dd02903d56eb0dc5"
+    },
+    {
+      "path": "assets/data_manifest.json",
+      "bytes": 4919,
+      "sha256": "1918d93a5acf967019ad64d5ae7f8bb17b4885bf5be0a7d59b9dcd99f790e542"
+    },
+    {
+      "path": "assets/enformer_ft_manifest.json",
+      "bytes": 942,
+      "sha256": "d9857de3eabe14dde0c1a2b6e0e9cbf7b22321f52de43473cea3182aa75bbe0a"
+    },
+    {
+      "path": "assets/gene_metadata_hg19.tsv",
+      "bytes": 29659,
+      "sha256": "ed8c2ae1a73ea3ded7c1dce857c12265f7b26eb2b9dbf9844071326ac90ae8ad"
+    },
+    {
+      "path": "baselines/configs/sage.json",
+      "bytes": 1336,
+      "sha256": "f0df51ce69a8d4c9b9d22aa45b514455200ce34410668bdcb2efe0a8c8ef9099"
+    },
+    {
+      "path": "baselines/configs/variformer.json",
+      "bytes": 435,
+      "sha256": "cd0fff3be58c52d7b93b5de4e80c014034cc6d391666aa4ce4247f932f201223"
+    },
+    {
+      "path": "baselines/configs/xdecoder.json",
+      "bytes": 561,
+      "sha256": "410c15528e800f758b77dfc0ae3c560e375f0daecc016b6213af20ea890b9b64"
+    },
+    {
+      "path": "baselines/data/enformer_readout.npz",
+      "bytes": 10623,
+      "sha256": "cfcf9312a2f4489aa40a2c0ee31ba2df1c1d5ad223a0eef724e9564195659070"
+    },
+    {
+      "path": "baselines/data/expression.npz",
+      "bytes": 7129021,
+      "sha256": "d2aa9c67423802fbc205b1252e16169bfa5c707ff101f7e722169de73c12a13c"
+    },
+    {
+      "path": "baselines/data/gene_metadata_hg19.tsv",
+      "bytes": 29659,
+      "sha256": "ed8c2ae1a73ea3ded7c1dce857c12265f7b26eb2b9dbf9844071326ac90ae8ad"
+    },
+    {
+      "path": "baselines/data/metadata.json",
+      "bytes": 3973,
+      "sha256": "4baa76a1f4e0a0e2c4c6458aa6a7623e6abe6726063268821590297094fb25c8"
+    },
+    {
+      "path": "baselines/data/rsage_reference.npz",
+      "bytes": 139031,
+      "sha256": "08f96bb0d3297f25305d3e63b9df0875c846d8a1a4f899b2e13eeeafd1621157"
+    },
+    {
+      "path": "baselines/data/splits.json",
+      "bytes": 33043,
+      "sha256": "3f8c6026aaf0ca8609651d1e57fe92898f298cd325fcade5fd02ba9bd3edd0ba"
+    },
+    {
+      "path": "baselines/enformer.py",
+      "bytes": 188,
+      "sha256": "a4be0fa6898e2e98184a492264755514bef8d81336eb49c527d72bdd0689e41f"
+    },
+    {
+      "path": "baselines/ensemble.py",
+      "bytes": 661,
+      "sha256": "5c0f1ebbf6c14b6f97658e2848e5ca07e68f6634ffda1a689a1ce91f8f5e962e"
+    },
+    {
+      "path": "baselines/licenses/sagenet-LICENSE",
+      "bytes": 1071,
+      "sha256": "e2c0f868b391c9561518cd2ae97fe5a83a3e53e169477dc7f69c347add14654f"
+    },
+    {
+      "path": "baselines/licenses/xdecoder-LICENSE",
+      "bytes": 1093,
+      "sha256": "110348abc298292ae4498c1899a7521a2a3b82bd0de8c155fd6779f38cd7e316"
+    },
+    {
+      "path": "baselines/prepare_data.py",
+      "bytes": 4431,
+      "sha256": "b84ad4b68e5646dc0ca1f3663c442226ca918ba9f1d10da18a4dbe8f7a707865"
+    },
+    {
+      "path": "baselines/sage.py",
+      "bytes": 185,
+      "sha256": "53cf2da945bd42c591df9309d201f4e3bb4384fac2a8cafe41007f96f1c7bfba"
+    },
+    {
+      "path": "baselines/sources.json",
+      "bytes": 1209,
+      "sha256": "addfb36de904c69d85880283ba5f103b1b478d36ed4f8fa68044e65393ff041b"
+    },
+    {
+      "path": "baselines/variformer.py",
+      "bytes": 191,
+      "sha256": "f1dcd0ad6d1c0d6ae6426f111f1e92ed27e3e2337a52c25c8df1af3c6472f2a6"
+    },
+    {
+      "path": "baselines/xdecoder.py",
+      "bytes": 179,
+      "sha256": "e712687e0071bc84947c292b6fd4e508f3c83c6ff40213eb9a20258c2a41fceb"
+    },
+    {
+      "path": "examples/enformer_ft_sequence_manifest.json",
+      "bytes": 803,
+      "sha256": "0dadcb745841227bfd85629eda90c7f7f9777d2f75aa99dbfdbfa1c25bcfae16"
+    },
+    {
+      "path": "examples/metadata.json",
+      "bytes": 215,
+      "sha256": "addbeca725fc96e36b7d788f91d5e92cd153399fcc23579128ad0b0b0dd0a471"
+    },
+    {
+      "path": "paper/figures/fig1_geneperc_framework.pdf",
+      "bytes": 93080,
+      "sha256": "f65c9c7238c54729a4a4a6da34def8c86b867ed72d308fbfd579aa6c600d987f"
+    },
+    {
+      "path": "paper/figures/fig2_prediction_generalization.pdf",
+      "bytes": 35773,
+      "sha256": "e432ecbff14f52b62fcb424bf20ed3c38da64526de30692480625617280cbd3f"
+    },
+    {
+      "path": "paper/figures/fig2_values.json",
+      "bytes": 508,
+      "sha256": "1bd107c3dfb48a9a626ee9128a72a90e28d5123ddd18207aa3e0bc3848aa72b3"
+    },
+    {
+      "path": "paper/figures/fig3_model_and_regulatory_ablations.pdf",
+      "bytes": 53834,
+      "sha256": "244f0bec013f6cbc5a1014787cf8624fec16896bda39b20d865f7339d4a74e49"
+    },
+    {
+      "path": "paper/figures/fig3_values.json",
+      "bytes": 6896,
+      "sha256": "ac6b307663301cf2118d206cba9abcf45953926ce2e86ff038bd988081694a5a"
+    },
+    {
+      "path": "paper/figures/fig4_cross_cohort_combined.pdf",
+      "bytes": 51918,
+      "sha256": "cf45ab39ea20547a2a68cb241bb3fcbec0142e7f35b159cab6ab3df87b71bb73"
+    },
+    {
+      "path": "paper/figures/fig4_values.json",
+      "bytes": 20264,
+      "sha256": "a98084152fb182f6c605e08bbf6858154694d0a08f703c0691ca9ee99028d5ac"
+    },
+    {
+      "path": "paper/figures/fig5_representative_gene_correction.pdf",
+      "bytes": 51280,
+      "sha256": "3ffe2716533fdf832a181c9c249101671c355f6fb17c32c0ef0490b98bbc18e4"
+    },
+    {
+      "path": "paper/figures/fig5_values.json",
+      "bytes": 2248,
+      "sha256": "4dcfd3cbf7f3b45859f9be7f90e7bd795eb205c60ae801317f178d206a633a21"
+    },
+    {
+      "path": "paper/plotting/common.py",
+      "bytes": 3305,
+      "sha256": "af0bce6241f5ec0f075b5ca82abc142bc765010b5096346f8f5e6f5376fe8426"
+    },
+    {
+      "path": "paper/plotting/plot_all.py",
+      "bytes": 314,
+      "sha256": "8ef6ad31a2c09e72614ba6f1cddc68c024c9356eed55187abbe51a7791aec564"
+    },
+    {
+      "path": "paper/plotting/plot_fig2.py",
+      "bytes": 2187,
+      "sha256": "a83e613c3ac38e4dd8c4ceb39eaae3a4c9b282133c58e5b3b2606282afd9caff"
+    },
+    {
+      "path": "paper/plotting/plot_fig3.py",
+      "bytes": 4670,
+      "sha256": "71efda427b6daa5648acfea28628b23e99cd42247218030fae8eda6d3548bf9b"
+    },
+    {
+      "path": "paper/plotting/plot_fig4.py",
+      "bytes": 3037,
+      "sha256": "2820cf815c8af19b6fc87bcf092f7fcd1f7d32223304138068b590a837fca2b4"
+    },
+    {
+      "path": "paper/plotting/plot_fig5.py",
+      "bytes": 5588,
+      "sha256": "b348f7a01d26e5bbcd5eb9baf8711b7eabed9bc22bff8d68fd88c047ca196590"
+    },
+    {
+      "path": "paper/source_data/fig2/overview.csv",
+      "bytes": 319,
+      "sha256": "104f2849c594894e0cb52521388c0be101bceb5e603460d9002d2ce41f602c23"
+    },
+    {
+      "path": "paper/source_data/fig2/panels.json",
+      "bytes": 392,
+      "sha256": "ea7066c726df4be08299f0c04c6d8ce59d4924072ae0b824da9b88a6f50a0862"
+    },
+    {
+      "path": "paper/source_data/fig2/per_gene_correlations.csv",
+      "bytes": 20127,
+      "sha256": "9a5fe42a521543ec7bccdc7116b71b2a5cf4f576d4883f10fc4e4de5e4276f22"
+    },
+    {
+      "path": "paper/source_data/fig3/bars.csv",
+      "bytes": 863,
+      "sha256": "629acfdd0d123f4dee4338f6767e39466666ca7358c77ec9ea8f7828d8c43539"
+    },
+    {
+      "path": "paper/source_data/fig3/panels.json",
+      "bytes": 7026,
+      "sha256": "13cc914921dad2cbc04d0c2af61623c418f0c57e091e0bf14ddac97ee59cd633"
+    },
+    {
+      "path": "paper/source_data/fig3/permutations.csv",
+      "bytes": 2520,
+      "sha256": "cf5374fd16d84c0bcd98f28b82ddefbccc5541a85cf7b8a6098d7f09a5713563"
+    },
+    {
+      "path": "paper/source_data/fig4/correction_gains.csv",
+      "bytes": 14150,
+      "sha256": "19b5983998d8a434deb1d65a3262c497f72c1b93d395491480764f7b7cc1a984"
+    },
+    {
+      "path": "paper/source_data/fig4/panels.json",
+      "bytes": 20264,
+      "sha256": "a98084152fb182f6c605e08bbf6858154694d0a08f703c0691ca9ee99028d5ac"
+    },
+    {
+      "path": "paper/source_data/fig5/allelic_responses.csv",
+      "bytes": 66979,
+      "sha256": "9dc1f10998cc763139bd3dd568f310c5080b8e0699e90d9df05570afc8c885af"
+    },
+    {
+      "path": "paper/source_data/fig5/expression_correlations.csv",
+      "bytes": 463,
+      "sha256": "bd0c2dfa19c3bfa43cbaacc888c560c28c9aa1dd84329d3f10112ca7b3f045d2"
+    },
+    {
+      "path": "paper/source_data/fig5/mean_responses.csv",
+      "bytes": 400,
+      "sha256": "c4e7f2077e7d6f9281db537613943d399cfdb05d2238266067cc7fe4f9605f1b"
+    },
+    {
+      "path": "paper/source_data/fig5/variant.json",
+      "bytes": 198,
+      "sha256": "0d5abc0bbbb05f6be8710417c5b6323d164e584212468f888e8960859ffc2c0b"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1375,
+      "sha256": "eebaad072dd09f650b2b59c567208bec48735701f049cbfa36983b05ab7d564a"
+    },
+    {
+      "path": "requirements-baselines.txt",
+      "bytes": 16,
+      "sha256": "f57f117ec1745bb18ebb85bb08f50895aff3f51422e1406ac19b8e0a29f0caf4"
+    },
+    {
+      "path": "requirements-enformer-baseline.txt",
+      "bytes": 34,
+      "sha256": "7b3728709b52ebd3b2f87285c9d614d5e47ed5ec50c3f3e38e51fbc4b2b26fe9"
+    },
+    {
+      "path": "requirements-enformer-training.txt",
+      "bytes": 65,
+      "sha256": "9e55ce01d46c357c3954bedd8cbbf31e128e98c62124d92d0edef6fdc2b55d99"
+    },
+    {
+      "path": "results/metrics/cross_cohort_gain_consistency.csv",
+      "bytes": 409,
+      "sha256": "4c9725d0edaa3b8212eccf2a02bd883829302eb46e93c572431fd7270d01c462"
+    },
+    {
+      "path": "results/metrics/geuvadis_overview.csv",
+      "bytes": 242,
+      "sha256": "c11601486f324644963058f1c5bf6eea3308d7b2eb5b973005f59d9e81e05523"
+    },
+    {
+      "path": "results/metrics/geuvadis_per_gene.csv",
+      "bytes": 37868,
+      "sha256": "6823a67a619bda487835a8bfab3809a9452a294c1f12017423b165647369d78e"
+    },
+    {
+      "path": "results/metrics/regulatory_correction_gains.csv",
+      "bytes": 9542,
+      "sha256": "1d8906d702bc337fcdedba91d0dee165091b0df0d01e1092ec24c07e529d689d"
+    },
+    {
+      "path": "results/metrics/znf266_expression_correlations.csv",
+      "bytes": 463,
+      "sha256": "bd0c2dfa19c3bfa43cbaacc888c560c28c9aa1dd84329d3f10112ca7b3f045d2"
+    },
+    {
+      "path": "results/predictions/geuvadis_regulatory_correction.npz",
+      "bytes": 115393,
+      "sha256": "5e6bfac29f8227392d5b94c0545cc0e236eea01aa135ad610e97e73eccf08679"
+    },
+    {
+      "path": "results/predictions/geuvadis_test.npz",
+      "bytes": 246499,
+      "sha256": "a3dd84ddee1be7182d98b20f744761bce3818c333921fd6cf50e7f4c58cb0176"
+    },
+    {
+      "path": "results/predictions/mage_regulatory_correction.npz",
+      "bytes": 1483797,
+      "sha256": "6f777c61ba5aa7971ae33dd94a238278e19b22f54492993b1a48a8bc3e958541"
+    },
+    {
+      "path": "results/predictions/mage_znf266_case.npz",
+      "bytes": 19023,
+      "sha256": "e9a20c70c255a895e1d2aef6d94477dd74134441ddc19e9c1e06cb0378f19e21"
+    },
+    {
+      "path": "results/predictions/metadata.json",
+      "bytes": 4556,
+      "sha256": "7fc83dd3f100f93719d8e895b61f38c779d3baf24d6769239e26ef97d7076deb"
+    },
+    {
+      "path": "scripts/analyze_cross_cohort.py",
+      "bytes": 1817,
+      "sha256": "356e6f1dfc66dec38c2795637cee80b2c852f46d56120e09b41600eec3801371"
+    },
+    {
+      "path": "scripts/build_code_archive.py",
+      "bytes": 4427,
+      "sha256": "98b33fe79689dcd2a0cf4b485885dee6b631e974c0f8a05fba542c62bb441d43"
+    },
+    {
+      "path": "scripts/build_processed_panel.py",
+      "bytes": 14492,
+      "sha256": "bd1b635191bf00a8764b8c480d6684a9fb63732f9bfdb66c3ccb1cad5f23a473"
+    },
+    {
+      "path": "scripts/plot_results.py",
+      "bytes": 1151,
+      "sha256": "890c235023a9f383c0221bb82b0692cd57a3a8a696faae159357cbee47ab9567"
+    },
+    {
+      "path": "scripts/prepare_mage_panel.py",
+      "bytes": 4155,
+      "sha256": "0be7adb53536d182dc7961122d8b772e5844aa53c3fbd375e103eb8037b41684"
+    },
+    {
+      "path": "scripts/run_matched_permutations.py",
+      "bytes": 1857,
+      "sha256": "1d2f0ab85691696c1a441880ac1773ca2608767039b092c8a330f1c60cbbf9f6"
+    },
+    {
+      "path": "scripts/train_enformer_ft.py",
+      "bytes": 1879,
+      "sha256": "e20aba8dd5f77a0f087eead556c661e8dd0b9f5ec0a9d9f71e683abe539a5c68"
+    },
+    {
+      "path": "src/geneperc/baselines/__init__.py",
+      "bytes": 75,
+      "sha256": "2a667c1e068aae642886cf4ce1ad85bf1713b62e5a299d5f68db76495c464dce"
+    },
+    {
+      "path": "src/geneperc/baselines/enformer.py",
+      "bytes": 9860,
+      "sha256": "29f466bad716419c4a31d0e072afc4932cacb396041a9efc41792d51c20d5691"
+    },
+    {
+      "path": "src/geneperc/baselines/ensemble.py",
+      "bytes": 2746,
+      "sha256": "e4afd8dc744ddd1ed05152358a5025fdcb31207dedc80903c176daeac5f19099"
+    },
+    {
+      "path": "src/geneperc/baselines/sage.py",
+      "bytes": 16177,
+      "sha256": "802488e4e12b949e99df5ece0f82a98bfe46251b439f488695d7ba7e15bd8c3d"
+    },
+    {
+      "path": "src/geneperc/baselines/sage_data.py",
+      "bytes": 10463,
+      "sha256": "bcaaeb8ad9e650600762e0bf08fc6eb4260a4524d42c66bfe8e6747f4a215a96"
+    },
+    {
+      "path": "src/geneperc/baselines/sage_model.py",
+      "bytes": 5906,
+      "sha256": "6d8b2607b95db34de5f499bde4ff97a53ab9ba62475fcca2b19a3748b485afcd"
+    },
+    {
+      "path": "src/geneperc/baselines/sage_sampler.py",
+      "bytes": 4611,
+      "sha256": "91fb81aeef3485829042e99e876d8a6aae2879ece4e63a963650fc02ab2b3a5c"
+    },
+    {
+      "path": "src/geneperc/baselines/sequence.py",
+      "bytes": 11067,
+      "sha256": "d00c05131aff6c844ef1379684f20364879af16400c3e46071a81a52993a36e9"
+    },
+    {
+      "path": "src/geneperc/baselines/variformer.py",
+      "bytes": 26753,
+      "sha256": "7905bcc6988a809e12f6fc1f3f59735eaa9abd5b3dc31bd7250a4c0b4cbdf41c"
+    },
+    {
+      "path": "src/geneperc/baselines/xdecoder.py",
+      "bytes": 23194,
+      "sha256": "d9e9e1dd49543c8311ecb959e7b24be4173ae97a337e6173b6846288d59e11db"
+    },
+    {
+      "path": "src/geneperc/cli.py",
+      "bytes": 8699,
+      "sha256": "1acfd5fcb3d8eaa65e21069767bccabd7405e93b8e89536231db6aea8998341b"
+    },
+    {
+      "path": "src/geneperc/cross_cohort.py",
+      "bytes": 8346,
+      "sha256": "1d475c8e482445d0f432cbf895b0a676b491ec83bccad2bd0830e987b4636f60"
+    },
+    {
+      "path": "src/geneperc/inference.py",
+      "bytes": 7438,
+      "sha256": "7a7c5c279be72250d02e4c3a389d3e498dc8c3a433cfc2772b67e23ff4345fc0"
+    },
+    {
+      "path": "src/geneperc/permutation.py",
+      "bytes": 16733,
+      "sha256": "87941aaaabfe3f713b72b660535b9d111ca86bcc992bd8c6513cf76e9e6b6900"
+    },
+    {
+      "path": "tests/test_baseline_enformer.py",
+      "bytes": 5455,
+      "sha256": "6e841b615326e3f9beb11d55d06a9b0e382bec471a0eb03eca0dbde4fb3242d1"
+    },
+    {
+      "path": "tests/test_baseline_ensemble.py",
+      "bytes": 1575,
+      "sha256": "0895604296d302d9cf2d8c345d444d36929bc084822709108d92f3613dbd6169"
+    },
+    {
+      "path": "tests/test_baseline_sage.py",
+      "bytes": 7841,
+      "sha256": "a18a46070bcf2ee15a1dc503c1753c868f220afb5f871cc0153b5dabacca2905"
+    },
+    {
+      "path": "tests/test_baseline_sequence.py",
+      "bytes": 3710,
+      "sha256": "4c85cb96564df4d68c30126d56a284d99388b5796bd4e97d342c9974af93bb40"
+    },
+    {
+      "path": "tests/test_baseline_variformer.py",
+      "bytes": 5654,
+      "sha256": "2f339594399c5538715a2b17ba2e4dce35c8de1b72de63921ac5c51e9161f9b8"
+    },
+    {
+      "path": "tests/test_baseline_xdecoder.py",
+      "bytes": 3930,
+      "sha256": "280cbc071d552c53c0923008035d2ee3ed65750679b04440dd6607541a6946ed"
+    },
+    {
+      "path": "tests/test_cross_cohort.py",
+      "bytes": 4843,
+      "sha256": "03f66d9e3a841fd358914a6dfd49831cada1985c22e578df0cfc47afa7846f59"
+    },
+    {
+      "path": "tests/test_permutation.py",
+      "bytes": 6379,
+      "sha256": "6e774ffe7c7ed5cd263fdacf870c4095fb598713b7ab455080180ed019b49047"
+    }
+  ],
+  "analysis_entrypoints": {
+    "figure3F": {
+      "script": "scripts/run_matched_permutations.py",
+      "inputs": [
+        "geuvadis_processed release resource",
+        "assets/gene_metadata_hg19.tsv"
+      ],
+      "output_directory": "runs/matched_permutations"
+    },
+    "figure4": {
+      "script": "scripts/analyze_cross_cohort.py",
+      "inputs": [
+        "results/predictions/geuvadis_regulatory_correction.npz",
+        "results/predictions/mage_regulatory_correction.npz"
+      ],
+      "output_directory": "runs/cross_cohort"
+    }
+  },
+  "baseline_entrypoints": {
+    "data_preparation": "baselines/prepare_data.py",
+    "Enformer": "baselines/enformer.py",
+    "R-SAGE/P-SAGE": "baselines/sage.py",
+    "Variformer": "baselines/variformer.py",
+    "xDecoder": "baselines/xdecoder.py",
+    "prediction_averaging": "baselines/ensemble.py"
+  },
+  "baseline_configuration_directory": "baselines/configs",
+  "baseline_panel_directory": "baselines/data",
+  "baseline_source_revisions": "baselines/sources.json"
+}

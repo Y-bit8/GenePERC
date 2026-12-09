@@ -1,0 +1,7 @@
+cohort,model,individuals,mean
+GEUVADIS test individuals,Enformer-FT,47,-0.00076706612363774236
+GEUVADIS test individuals,GenePERC-base,47,0.023817448444988079
+GEUVADIS test individuals,GenePERC,47,0.10578624916477937
+Independent MAGE donors,Enformer-FT,638,-0.0044072917823133701
+Independent MAGE donors,GenePERC-base,638,0.018675527841410074
+Independent MAGE donors,GenePERC,638,0.10064432856120135

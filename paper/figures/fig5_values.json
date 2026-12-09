@@ -1,0 +1,99 @@
+{
+  "displayed_panels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "case_Pearson": [
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "GEUVADIS_test",
+      "method": "GenePERC-base",
+      "Pearson": 0.10931902185654305
+    },
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "MAGE_independent",
+      "method": "GenePERC-base",
+      "Pearson": 0.14929783748006759
+    },
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "GEUVADIS_test",
+      "method": "GenePERC",
+      "Pearson": 0.30616416979087185
+    },
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "MAGE_independent",
+      "method": "GenePERC",
+      "Pearson": 0.2872599230471592
+    },
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "GEUVADIS_test",
+      "method": "Enformer-FT",
+      "Pearson": -0.21392950130828794
+    },
+    {
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "MAGE_independent",
+      "method": "Enformer-FT",
+      "Pearson": -0.25521237571379285
+    }
+  ],
+  "mean_responses": [
+    {
+      "cohort": "GEUVADIS test individuals",
+      "model": "Enformer-FT",
+      "individuals": 47,
+      "mean": -0.0007670661236377424
+    },
+    {
+      "cohort": "GEUVADIS test individuals",
+      "model": "GenePERC-base",
+      "individuals": 47,
+      "mean": 0.02381744844498808
+    },
+    {
+      "cohort": "GEUVADIS test individuals",
+      "model": "GenePERC",
+      "individuals": 47,
+      "mean": 0.10578624916477937
+    },
+    {
+      "cohort": "Independent MAGE donors",
+      "model": "Enformer-FT",
+      "individuals": 638,
+      "mean": -0.00440729178231337
+    },
+    {
+      "cohort": "Independent MAGE donors",
+      "model": "GenePERC-base",
+      "individuals": 638,
+      "mean": 0.018675527841410074
+    },
+    {
+      "cohort": "Independent MAGE donors",
+      "model": "GenePERC",
+      "individuals": 638,
+      "mean": 0.10064432856120135
+    }
+  ],
+  "individual_counts": [
+    47,
+    638
+  ],
+  "diploid_contributions": [
+    0.0113132834947794,
+    0.0706555172250118,
+    0.0
+  ],
+  "diploid_total": 0.08196880071979121
+}

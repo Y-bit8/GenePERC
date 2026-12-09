@@ -1,0 +1,32 @@
+{
+  "sequence_length": 196608,
+  "flank_margin": 3,
+  "strand_orientation": "gene",
+  "gene_directory": "genes",
+  "sample_ids": [
+    "TRAIN_SAMPLE_1",
+    "TRAIN_SAMPLE_2",
+    "VALIDATION_SAMPLE_1",
+    "VALIDATION_SAMPLE_2",
+    "TEST_SAMPLE_1"
+  ],
+  "gene_splits": {
+    "train": ["TRAIN_GENE_ID"],
+    "validation": ["VALIDATION_GENE_ID"],
+    "test": ["TEST_GENE_ID"]
+  },
+  "individual_splits": {
+    "train": ["TRAIN_SAMPLE_1", "TRAIN_SAMPLE_2"],
+    "validation": ["VALIDATION_SAMPLE_1", "VALIDATION_SAMPLE_2"],
+    "test": ["TEST_SAMPLE_1"]
+  },
+  "gene_strands": {
+    "TRAIN_GENE_ID": "+",
+    "VALIDATION_GENE_ID": "+",
+    "TEST_GENE_ID": "-"
+  },
+  "label_tables": {
+    "train": {"path": "labels/train_zscore.npz"},
+    "validation": {"path": "labels/validation_expression.npz"}
+  }
+}

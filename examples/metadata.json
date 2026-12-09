@@ -1,0 +1,6 @@
+{
+  "gene_id": "ENSG00000174652",
+  "individual_partition": "test",
+  "individual_count": 47,
+  "description": "Complete frozen-model example with annotation-to-44-feature reconstruction and expected predictions"
+}

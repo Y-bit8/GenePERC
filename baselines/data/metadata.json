@@ -1,0 +1,157 @@
+{
+  "reference_assembly": "GRCh37/hg19",
+  "cohort": "GEUVADIS",
+  "genes": 1000,
+  "individuals": 462,
+  "partitions": {
+    "genes": {
+      "train": 765,
+      "validation": 117,
+      "test": 118
+    },
+    "individuals": {
+      "train": 369,
+      "validation": 46,
+      "test": 47
+    }
+  },
+  "expression": "Covariate-corrected log TPM and gene-wise z scores standardized with training individuals; the arrays retain the numerical precision of the original experimental inputs.",
+  "sage_reference": "The original 11,169 reference-training genes, strand-oriented hg19 coordinates, and corrected log-expression means over the 369 training individuals.",
+  "enformer_readout": "Fixed training-derived centering and scale for the pretrained Enformer GM12878 CAGE track (human track 5110, central bins 447-449); genomic boundary padding precedes strand orientation. Normalization uses 765 training genes and 369 training individuals.",
+  "external_inputs": "An indexed hg19 FASTA and the GEUVADIS integrated genotype VCFs (E-GEUV-1) are supplied by the user.",
+  "files": [
+    {
+      "path": "enformer_readout.npz",
+      "bytes": 10623,
+      "sha256": "cfcf9312a2f4489aa40a2c0ee31ba2df1c1d5ad223a0eef724e9564195659070",
+      "arrays": {
+        "gene_ids": {
+          "shape": [
+            1000
+          ],
+          "dtype": "<U15"
+        },
+        "train_person_delta_mean": {
+          "shape": [
+            1000
+          ],
+          "dtype": "float32"
+        },
+        "track_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32"
+        },
+        "human_track_index": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "center_bins": {
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        "chromosome_boundary_padding": {
+          "shape": [],
+          "dtype": "<U25"
+        },
+        "normalization_training_genes": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "normalization_training_individuals": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    {
+      "path": "expression.npz",
+      "bytes": 7129021,
+      "sha256": "d2aa9c67423802fbc205b1252e16169bfa5c707ff101f7e722169de73c12a13c",
+      "arrays": {
+        "gene_ids": {
+          "shape": [
+            1000
+          ],
+          "dtype": "<U15"
+        },
+        "sample_ids": {
+          "shape": [
+            462
+          ],
+          "dtype": "<U7"
+        },
+        "corrected_log_tpm": {
+          "shape": [
+            1000,
+            462
+          ],
+          "dtype": "float64"
+        },
+        "train_zscore": {
+          "shape": [
+            1000,
+            462
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "gene_metadata_hg19.tsv",
+      "bytes": 29659,
+      "sha256": "ed8c2ae1a73ea3ded7c1dce857c12265f7b26eb2b9dbf9844071326ac90ae8ad"
+    },
+    {
+      "path": "rsage_reference.npz",
+      "bytes": 139031,
+      "sha256": "08f96bb0d3297f25305d3e63b9df0875c846d8a1a4f899b2e13eeeafd1621157",
+      "arrays": {
+        "gene_ids": {
+          "shape": [
+            11169
+          ],
+          "dtype": "<U15"
+        },
+        "chromosomes": {
+          "shape": [
+            11169
+          ],
+          "dtype": "<U2"
+        },
+        "tss_hg19": {
+          "shape": [
+            11169
+          ],
+          "dtype": "int64"
+        },
+        "strands": {
+          "shape": [
+            11169
+          ],
+          "dtype": "<U1"
+        },
+        "train_sample_ids": {
+          "shape": [
+            369
+          ],
+          "dtype": "<U7"
+        },
+        "mean_expression": {
+          "shape": [
+            11169
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "path": "splits.json",
+      "bytes": 33043,
+      "sha256": "3f8c6026aaf0ca8609651d1e57fe92898f298cd325fcade5fd02ba9bd3edd0ba"
+    }
+  ]
+}

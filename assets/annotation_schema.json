@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "reference_assembly": "GRCh37/hg19",
+  "alignment_key": "variant_keys",
+  "variant_semantics": "Each row identifies one concrete ALT allele; dosage is its 0/1/2 copy count.",
+  "eagle_annotation_resource": {
+    "format": "one compressed NPZ per gene",
+    "arrays": {
+      "variant_keys": {
+        "shape": [
+          "V"
+        ],
+        "dtype": "unicode",
+        "description": "Variant identifiers in the same order as the input catalog"
+      },
+      "eagle_ref": {
+        "shape": [
+          "V",
+          5
+        ],
+        "dtype": "float32",
+        "range": [
+          0,
+          1
+        ],
+        "description": "Five frozen reference-sequence regulatory-state probabilities"
+      },
+      "eagle_available": {
+        "shape": [
+          "V"
+        ],
+        "dtype": "bool",
+        "description": "Whether a valid fixed reference annotation is available"
+      }
+    },
+    "feature_order": [
+      "ref_promoter_tissue_invariant",
+      "ref_promoter_tissue_specific",
+      "ref_enhancer_tissue_invariant",
+      "ref_enhancer_tissue_specific",
+      "ref_CTCF_bound"
+    ],
+    "input_length_bp": 49152,
+    "readout_width_bp": 257,
+    "publication_status": "approved",
+    "public_url": "https://github.com/Y-bit8/GenePERC/releases/download/V1/fixed_reference_annotations_v0.tar.gz",
+    "excludes": [
+      "model architecture and source",
+      "model checkpoints",
+      "EAGLE ALT predictions and ALT-minus-REF changes",
+      "permutation controls",
+      "private absolute paths"
+    ],
+    "distribution_scope": "public_release"
+  },
+  "processed_panel_additional_annotation_arrays": {
+    "chrom_features": {
+      "shape": [
+        "V",
+        12
+      ],
+      "dtype": "float32",
+      "description": "Six REF ChromBPNet descriptors, then six ALT changes"
+    },
+    "chrom_available": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "bool"
+    },
+    "promoter_weight": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float32",
+      "description": "Target promoter link weight"
+    },
+    "enhancer_weight": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float32",
+      "description": "Target distal enhancer link weight"
+    },
+    "train_dosage_mean": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float64",
+      "description": "Mean concrete-ALT dosage over the 369 GEUVADIS training individuals"
+    },
+    "allele_annotations": {
+      "shape": [
+        "V",
+        44
+      ],
+      "dtype": "float64",
+      "description": "Unscaled allele contributions before dosage aggregation"
+    },
+    "regulatory_scaled": {
+      "shape": [
+        "N",
+        44
+      ],
+      "dtype": "float32",
+      "description": "Dosage-centered allele aggregation divided by the saved training RMS"
+    }
+  },
+  "chrom_feature_order": [
+    "REF_log1p_total",
+    "REF_log1p_center257",
+    "REF_log1p_left500",
+    "REF_log1p_right500",
+    "REF_profile_entropy",
+    "REF_zero_or_JSD",
+    "delta_log1p_total",
+    "delta_log1p_center257",
+    "delta_log1p_left500",
+    "delta_log1p_right500",
+    "delta_profile_entropy",
+    "profile_JSD_distance"
+  ],
+  "regulatory_blocks": [
+    {
+      "name": "Chrom6",
+      "columns_start_inclusive": 0,
+      "columns_stop_exclusive": 6
+    },
+    {
+      "name": "REF5_x_Chrom6",
+      "columns_start_inclusive": 6,
+      "columns_stop_exclusive": 36,
+      "flattening": "REF state first, then Chrom descriptor"
+    },
+    {
+      "name": "linked8",
+      "columns_start_inclusive": 36,
+      "columns_stop_exclusive": 44,
+      "signal_order": [
+        "delta_log1p_total",
+        "absolute_delta_log1p_total",
+        "profile_JSD_distance",
+        "REF_log1p_total"
+      ],
+      "link_order": [
+        "promoter",
+        "enhancer"
+      ]
+    }
+  ],
+  "missing_policy": "Chrom6 and linked8 are zero without ChromBPNet; REF5_x_Chrom6 is zero unless both sources are available.",
+  "construction_uses_expression": false,
+  "normalization": "Subtract each ALT's training dosage mean before aggregation, then divide each of 44 channels by the saved training RMS. No expression data is needed for inference."
+}

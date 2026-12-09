@@ -1,0 +1,9 @@
+{
+  "hg19": "chr19:9542342 T>C",
+  "diploid_contributions": {
+    "Chrom6": 0.0113132834947794,
+    "Context30": 0.0706555172250118,
+    "Linked8": 0.0
+  },
+  "diploid_total": 0.08196880071979121
+}

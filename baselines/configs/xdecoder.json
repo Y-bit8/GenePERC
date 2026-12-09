@@ -1,0 +1,18 @@
+{
+  "sequence_length": 196608,
+  "decoder_input_dimension": 3072,
+  "decoder_hidden_dimension": 512,
+  "people_per_gene_per_epoch": 50,
+  "local_batch_size": 4,
+  "learning_rate": 0.0001,
+  "scale_learning_rate_by_world_size": true,
+  "reference_epochs": 20,
+  "individual_epochs": 20,
+  "early_stopping_patience": 5,
+  "contrastive_weight": 0.3,
+  "validation_inference_chunk": 2,
+  "gradient_clip": 0.2,
+  "precision": "32-true",
+  "source_repository": "https://github.com/StatBiomed/xDecoder",
+  "source_commit": "7f88af1797267ffdc42bff8221bdf2f3d7fca072"
+}

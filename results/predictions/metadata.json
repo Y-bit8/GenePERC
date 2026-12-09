@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "prediction_axes": [
+    "model",
+    "gene",
+    "individual"
+  ],
+  "target_axes": [
+    "gene",
+    "individual"
+  ],
+  "model_outputs": {
+    "GenePERC": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions",
+      "frozen_Enformer_FT_representation_seed": 42
+    },
+    "Enformer-FT": {
+      "seed": 42,
+      "aggregation": "Single selected fine-tuned model"
+    },
+    "Enformer": {
+      "training": "No cohort-specific training",
+      "readout": "Fixed pretrained GM12878 CAGE readout",
+      "chromosome_boundary_padding": "Forward genomic padding before strand orientation"
+    },
+    "R-SAGE": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions"
+    },
+    "P-SAGE": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions",
+      "initialization": "Matching-seed R-SAGE model"
+    },
+    "Variformer": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions"
+    },
+    "xDecoder": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions",
+      "encoder": "Frozen public pretrained Enformer"
+    },
+    "GenePERC-base": {
+      "seeds": [
+        41,
+        42,
+        43
+      ],
+      "aggregation": "Arithmetic mean of predictions",
+      "frozen_Enformer_FT_representation_seed": 42,
+      "regulatory_correction": false
+    }
+  },
+  "files": [
+    {
+      "path": "geuvadis_test.npz",
+      "sha256": "a3dd84ddee1be7182d98b20f744761bce3818c333921fd6cf50e7f4c58cb0176",
+      "bytes": 246499,
+      "models": [
+        "P-SAGE",
+        "R-SAGE",
+        "Enformer-FT",
+        "Enformer",
+        "GenePERC",
+        "Variformer",
+        "xDecoder"
+      ],
+      "prediction_shape": [
+        7,
+        118,
+        47
+      ],
+      "target_shape": [
+        118,
+        47
+      ],
+      "cohort": "GEUVADIS",
+      "gene_split": "test",
+      "individual_split": "test",
+      "figure2_median_gene_Pearson": {
+        "P-SAGE": -0.032542405518118434,
+        "R-SAGE": 0.007984177208189537,
+        "Enformer-FT": 0.06025196751669762,
+        "Enformer": -0.0053491564144541115,
+        "GenePERC": 0.12049571716037498,
+        "Variformer": -0.0029574857850745116,
+        "xDecoder": 0.054185821003709216
+      }
+    },
+    {
+      "path": "geuvadis_regulatory_correction.npz",
+      "sha256": "5e6bfac29f8227392d5b94c0545cc0e236eea01aa135ad610e97e73eccf08679",
+      "bytes": 115393,
+      "models": [
+        "GenePERC-base",
+        "GenePERC"
+      ],
+      "prediction_shape": [
+        2,
+        118,
+        47
+      ],
+      "target_shape": [
+        118,
+        47
+      ],
+      "cohort": "GEUVADIS",
+      "gene_split": "test",
+      "individual_split": "test",
+      "scope": "GenePERC-minus-GenePERC-base regulatory correction gains in Figure 4."
+    },
+    {
+      "path": "mage_regulatory_correction.npz",
+      "sha256": "6f777c61ba5aa7971ae33dd94a238278e19b22f54492993b1a48a8bc3e958541",
+      "bytes": 1483797,
+      "models": [
+        "GenePERC-base",
+        "GenePERC"
+      ],
+      "prediction_shape": [
+        2,
+        116,
+        638
+      ],
+      "target_shape": [
+        116,
+        638
+      ],
+      "cohort": "MAGE",
+      "gene_split": "external",
+      "individual_split": "external",
+      "scope": "Regulatory correction gains in Figure 4A-C.",
+      "populations": "Used only to center predictions and expression within ancestry groups for the Figure 4B/C sensitivity analysis."
+    },
+    {
+      "path": "mage_znf266_case.npz",
+      "sha256": "e9a20c70c255a895e1d2aef6d94477dd74134441ddc19e9c1e06cb0378f19e21",
+      "bytes": 19023,
+      "models": [
+        "Enformer-FT",
+        "GenePERC-base",
+        "GenePERC"
+      ],
+      "prediction_shape": [
+        3,
+        1,
+        638
+      ],
+      "target_shape": [
+        1,
+        638
+      ],
+      "gene_id": "ENSG00000174652",
+      "gene_name": "ZNF266",
+      "cohort": "MAGE",
+      "scope": "ZNF266 expression predictions in Figure 5A.",
+      "Pearson": {
+        "Enformer-FT": -0.25521237571379285,
+        "GenePERC-base": 0.14929783748006759,
+        "GenePERC": 0.2872599230471592
+      }
+    }
+  ],
+  "scope": "Saved predictions underlying the GEUVADIS comparison in Figure 2, GEUVADIS/MAGE regulatory correction gains in Figure 4 and the ZNF266 case in Figure 5."
+}

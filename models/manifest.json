@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "model": "GenePERC",
+  "frozen_enformer_ft_seed": 42,
+  "members": [
+    {
+      "seed": 41,
+      "architecture": "edge",
+      "variant": "condition_skip",
+      "checkpoint": "edge_seed41.pt",
+      "sha256": "cf9a6437fa11439dcd910a7d9f0df8b0f3af6379d150f96c5f5fe04f5600ed1f"
+    },
+    {
+      "seed": 42,
+      "architecture": "edge",
+      "variant": "condition_skip",
+      "checkpoint": "edge_seed42.pt",
+      "sha256": "9ce545de44418e4bbdf91a2288e16be403a5115d9bd04f6d42605706e7243647"
+    },
+    {
+      "seed": 43,
+      "architecture": "edge",
+      "variant": "condition_skip",
+      "checkpoint": "edge_seed43.pt",
+      "sha256": "333d22a08bdb8d3c33e2f58f88bc62627fefc3276a7ec695fe5fd764d5c04ef8"
+    }
+  ],
+  "regulatory_coefficients": "regulatory_coefficients.npz",
+  "regulatory_scaling": "regulatory_scaling.json",
+  "gene_pca": "gene_pca.npz",
+  "individual_pca": "individual_pca.npz",
+  "input_dimensions": {
+    "variant_features": 18,
+    "personal": 128,
+    "context": 128,
+    "regulatory_scaled": 44
+  },
+  "prediction": "mean(base member scores + member regulatory correction)"
+}

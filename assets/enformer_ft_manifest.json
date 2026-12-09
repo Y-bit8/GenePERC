@@ -1,0 +1,25 @@
+{
+  "name": "Enformer-FT seed 42 feature provider",
+  "path": "release_assets/models/enformer_ft_seed42.pt",
+  "bytes": 1005155346,
+  "sha256": "d6d78045ba3123a89006f5a965ae980b8c31fe9eb2aab8c28fdff7021abc5c45",
+  "url": "https://github.com/Y-bit8/GenePERC/releases/download/V1/enformer_ft_seed42.pt",
+  "license": "GenePERC software: MIT; upstream Enformer model-weight terms continue to apply",
+  "tensor_count": 574,
+  "source_epoch_zero_based": 1,
+  "source_global_step": 5979,
+  "use_tf_gamma": false,
+  "target_length": 896,
+  "center_bins": [
+    447,
+    448,
+    449
+  ],
+  "source_sequence_length": 393216,
+  "input_length": 196608,
+  "crop_start": 98304,
+  "publication_status": "approved",
+  "distribution_scope": "public_release",
+  "public_url": "https://github.com/Y-bit8/GenePERC/releases/download/V1/enformer_ft_seed42.pt",
+  "github_asset_api_url": "https://api.github.com/repos/Y-bit8/GenePERC/releases/assets/799902532"
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use GenePERC, cite the accompanying manuscript when its public bibliographic record is available."
+type: software
+title: "GenePERC: gene-conditioned prediction of personal gene expression with regulatory residual correction"
+version: 0.0.1
+license: MIT
+repository-code: "https://github.com/Y-bit8/GenePERC"
+authors:
+  - family-names: Hu
+    given-names: Zongyong
+  - family-names: Dai
+    given-names: Lichang
+  - family-names: Wang
+    given-names: Shengjie
+  - family-names: Zhou
+    given-names: Da
+  - family-names: Cao
+    given-names: Chuan
+abstract: "Gene-conditioned personal gene expression prediction with regulatory residual correction."

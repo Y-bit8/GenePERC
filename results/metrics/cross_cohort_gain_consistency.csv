@@ -1,0 +1,9 @@
+MAGE_processing,excluded_top_GEUVADIS_genes,genes,Spearman_rho
+pooled,0,116,0.53031176719332629
+pooled,1,115,0.51842499802730213
+pooled,5,111,0.47851000351000345
+pooled,10,106,0.49325137919742046
+pooled_population_demeaned,0,116,0.55851305116672434
+pooled_population_demeaned,1,115,0.54721060522370391
+pooled_population_demeaned,5,111,0.50990698490698483
+pooled_population_demeaned,10,106,0.52272463914149681

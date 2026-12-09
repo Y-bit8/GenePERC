@@ -1,0 +1,49 @@
+{
+  "upstream_repository": "https://github.com/mostafavilabuw/SAGEnet",
+  "upstream_commit": "59fe0d120e9ea99bdeb98daf0796f448a105739b",
+  "seeds": [41, 42, 43],
+  "model": {
+    "input_length": 40000,
+    "first_layer_kernel_number": 900,
+    "int_layers_kernel_number": 256,
+    "first_layer_kernel_size": 10,
+    "int_layers_kernel_size": 5,
+    "hidden_size": 256,
+    "learning_rate": 0.0005,
+    "n_conv_blocks": 5,
+    "n_dilated_conv_blocks": 0,
+    "h_layers": 1,
+    "pooling_size": 10,
+    "pooling_type": "avg",
+    "batch_norm": true,
+    "scheduler": "cycle",
+    "dropout": 0.0
+  },
+  "personal_model": {
+    "lam_diff": 10.0,
+    "lam_ref": 1.0,
+    "start_from_ref": true,
+    "split_y_data": true,
+    "subtract_or_concat": "subtract"
+  },
+  "training": {
+    "maximum_epochs": 20,
+    "early_stopping_patience": 5,
+    "gradient_clip": 1.0,
+    "precision": "32-true",
+    "reference_local_batch_size": 4,
+    "personal_global_batch_size": 48,
+    "personal_validation_batch_size": 12,
+    "workers_per_device": 2,
+    "checkpoint_metric": "validation_gene_median_pearson",
+    "checkpoint_mode": "max"
+  },
+  "prediction": {
+    "reference_batch_size": 4,
+    "personal_batch_size": 12,
+    "reference_tf32_matmul": true,
+    "personal_tf32_matmul": false,
+    "tf32_cudnn": true,
+    "cudnn_benchmark": false
+  }
+}

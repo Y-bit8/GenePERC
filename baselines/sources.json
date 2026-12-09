@@ -1,0 +1,29 @@
+{
+  "Enformer": {
+    "source": "https://tfhub.dev/deepmind/enformer/1",
+    "implementation": "src/geneperc/baselines/enformer.py",
+    "mode": "fixed pretrained human CAGE track, central three bins",
+    "readout_statistics": "baselines/data/enformer_readout.npz"
+  },
+  "R-SAGE/P-SAGE": {
+    "source": "https://github.com/mostafavilabuw/SAGEnet",
+    "revision": "59fe0d120e9ea99bdeb98daf0796f448a105739b",
+    "implementation": "src/geneperc/baselines/sage_model.py",
+    "configuration": "baselines/configs/sage.json",
+    "license": "baselines/licenses/sagenet-LICENSE"
+  },
+  "Variformer": {
+    "source": "https://github.com/shirondru/enformer_fine_tuning",
+    "revision": "095ff4e0623fc124ffc4a4affb5c57cc2ff093b2",
+    "implementation": "src/geneperc/baselines/variformer.py",
+    "configuration": "baselines/configs/variformer.json",
+    "backbone_package": "enformer-pytorch==0.8.8"
+  },
+  "xDecoder": {
+    "source": "https://github.com/StatBiomed/xDecoder",
+    "revision": "7f88af1797267ffdc42bff8221bdf2f3d7fca072",
+    "implementation": "src/geneperc/baselines/xdecoder.py",
+    "configuration": "baselines/configs/xdecoder.json",
+    "license": "baselines/licenses/xdecoder-LICENSE"
+  }
+}

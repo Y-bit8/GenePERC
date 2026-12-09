@@ -1,0 +1,28 @@
+{
+  "displayed_panels": [
+    "overview"
+  ],
+  "overview": {
+    "cell": "test_test",
+    "methods": [
+      "P-SAGE",
+      "R-SAGE",
+      "Enformer-FT",
+      "Enformer",
+      "Variformer",
+      "xDecoder",
+      "GenePERC"
+    ],
+    "values": [
+      -0.032542405518118434,
+      0.007984177208189537,
+      0.0602519711037334,
+      -0.0053491564144541115,
+      -0.0029574857850745116,
+      0.054185821003709216,
+      0.1204957171603749
+    ]
+  },
+  "test_genes": 118,
+  "test_individuals": 47
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "resource": "complete_fixed_B44_annotations",
+  "reference_assembly": "GRCh37/hg19",
+  "format": "gzip tar archive containing metadata.json and genes/<gene_id>.npz",
+  "arrays": {
+    "variant_keys": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "unicode",
+      "meaning": "Concrete-ALT identifiers in fixed gene-catalog order"
+    },
+    "allele_annotations": {
+      "shape": [
+        "V",
+        44
+      ],
+      "dtype": "float64",
+      "meaning": "Complete per-ALT44 contributions before dosage aggregation"
+    },
+    "chrom6": {
+      "shape": [
+        "V",
+        6
+      ],
+      "dtype": "float64",
+      "meaning": "Availability-masked Chrom6, equal to allele_annotations[:,:6]"
+    },
+    "chrom_features": {
+      "shape": [
+        "V",
+        12
+      ],
+      "dtype": "float32",
+      "meaning": "Six REF descriptors followed by six ALT-change descriptors"
+    },
+    "eagle_ref": {
+      "shape": [
+        "V",
+        5
+      ],
+      "dtype": "float32",
+      "meaning": "Five fixed REF regulatory-state probabilities"
+    },
+    "chrom_available": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "bool"
+    },
+    "eagle_available": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "bool"
+    },
+    "interaction_available": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "bool",
+      "meaning": "chrom_available AND eagle_available"
+    },
+    "promoter_weight": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float32"
+    },
+    "enhancer_weight": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float32"
+    },
+    "train_dosage_mean": {
+      "shape": [
+        "V"
+      ],
+      "dtype": "float64",
+      "meaning": "Fixed ALT means over 369 GEUVADIS training individuals"
+    }
+  },
+  "chrom_feature_order": [
+    "REF_log1p_total",
+    "REF_log1p_center257",
+    "REF_log1p_left500",
+    "REF_log1p_right500",
+    "REF_profile_entropy",
+    "REF_zero_or_JSD",
+    "delta_log1p_total",
+    "delta_log1p_center257",
+    "delta_log1p_left500",
+    "delta_log1p_right500",
+    "delta_profile_entropy",
+    "profile_JSD_distance"
+  ],
+  "ref5_feature_order": [
+    "ref_promoter_tissue_invariant",
+    "ref_promoter_tissue_specific",
+    "ref_enhancer_tissue_invariant",
+    "ref_enhancer_tissue_specific",
+    "ref_CTCF_bound"
+  ],
+  "blocks": [
+    {
+      "name": "Chrom6",
+      "columns_start_inclusive": 0,
+      "columns_stop_exclusive": 6
+    },
+    {
+      "name": "REF5_x_Chrom6",
+      "columns_start_inclusive": 6,
+      "columns_stop_exclusive": 36,
+      "flattening": "REF state first, then Chrom descriptor"
+    },
+    {
+      "name": "linked8",
+      "columns_start_inclusive": 36,
+      "columns_stop_exclusive": 44,
+      "signal_order": [
+        "delta_log1p_total",
+        "absolute_delta_log1p_total",
+        "profile_JSD_distance",
+        "REF_log1p_total"
+      ],
+      "link_order": [
+        "promoter",
+        "enhancer"
+      ]
+    }
+  ],
+  "missing_policy": "Chrom6 and linked8 are zero without ChromBPNet; REF5_x_Chrom6 is zero unless both sources are available.",
+  "normalization": "Subtract each ALT's training dosage mean before aggregation, then divide each of 44 channels by the saved training RMS. No expression data is needed for inference.",
+  "metadata_fields": {
+    "feature_names": "44 ordered output channel names",
+    "train_rms": "44 fixed TRAIN RMS values",
+    "files": "Per-gene relative paths, SHA256 and bytes",
+    "verification": "Exact per-ALT and sampled aggregation comparisons"
+  },
+  "contains_expression": false,
+  "contains_full_individual_genotypes": false,
+  "contains_model_source_or_weights": false,
+  "contains_eagle_alt_predictions": false,
+  "publication_status": "approved",
+  "distribution_scope": "public_release",
+  "public_url": "https://github.com/Y-bit8/GenePERC/releases/download/V1/b44_annotations_v0.tar.gz"
+}

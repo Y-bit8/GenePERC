@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geneperc"
+version = "0.0.1"
+description = "Gene-conditioned expression-difference prediction with regulatory residual correction"
+readme = "README.md"
+license = {file = "LICENSE"}
+classifiers = ["License :: OSI Approved :: MIT License"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<2", "torch>=2.0", "scipy>=1.10", "pandas>=2.0"]
+
+[project.optional-dependencies]
+features = ["scikit-learn>=1.3", "pysam>=0.21", "pyfaidx>=0.7", "enformer-pytorch==0.8.8", "einops>=0.6", "h5py>=3.8"]
+enformer-training = ["setuptools==80.9.0", "lightning==2.3.3", "enformer-pytorch==0.8.8", "einops>=0.6"]
+baselines = ["setuptools==80.9.0", "torch==2.0.1", "transformers==4.36.2", "accelerate>=0.21,<0.30", "lightning==2.3.3", "pytorch-lightning==2.3.3", "enformer-pytorch==0.8.8", "einops>=0.6", "pysam>=0.22", "scikit-learn>=1.3", "PyYAML>=6", "SAGEnet @ git+https://github.com/mostafavilabuw/SAGEnet.git@59fe0d120e9ea99bdeb98daf0796f448a105739b"]
+enformer-baseline = ["tensorflow>=2.12,<2.16", "tensorflow-hub>=0.13,<0.16"]
+plots = ["matplotlib>=3.7"]
+test = ["pytest>=8"]
+
+[project.scripts]
+geneperc = "geneperc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["geneperc*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

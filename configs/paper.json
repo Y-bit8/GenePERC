@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "model_dir": "models",
+  "processed_panel": "release_assets/data/geuvadis",
+  "architecture": "edge",
+  "variant": "condition_skip",
+  "seeds": [41, 42, 43],
+  "frozen_enformer_ft_seed": 42,
+  "input_dimensions": {"variant_features": 18, "personal": 128, "context": 128, "regulatory_scaled": 44},
+  "graph": {"seed": 42, "near_neighbors": 8, "middle_neighbors": 4, "far_neighbors": 2, "random_neighbors": 2, "distance": "mean absolute ALT dosage difference", "recovery": "unweighted zero-mean Laplacian Cholesky solve"},
+  "training": {"max_epochs": 20, "patience": 5, "learning_rate": 0.0003, "weight_decay": 0.00001, "gene_batch_size": 4, "gradient_clip_norm": 5.0, "scheduler": {"mode": "max", "factor": 0.5, "patience": 2, "min_lr": 0.000001}, "selection": "earliest strict maximum validation-gene/validation-individual median Pearson"},
+  "correction": {"block_dimensions": [6, 30, 8], "block_penalties": [0.01, 0.0, 0.0], "fit_split": "train genes / train individuals", "dosage_centering": "TRAIN individuals", "scaling": "TRAIN gene-individual RMS"},
+  "evaluation": {"gene_split": "test", "individual_split": "test", "metric": "median per-gene Pearson across individuals", "locked_prediction_tolerance": 0.00001}
+}

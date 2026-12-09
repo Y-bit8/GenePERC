@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+.env.*
+build/
+dist/
+.DS_Store
+/release_assets/
+/audit/
+/runs/
+/paper/generated/
+/examples/generated/
+/AGENTS.md
